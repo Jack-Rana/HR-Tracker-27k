@@ -1013,6 +1013,7 @@ table.p3-xl tr.is-picked{outline:2px solid #2563eb;background:#eff6ff!important}
   #mheGroups .act.act-po .pp.pp1 > input{height:30px;min-height:30px;font-size:13.5px}
 }
 #overviewBody[hidden],#vendorReportBody[hidden]{display:none!important}
+main.is-12h-mode #mheHcCard,main.is-12h-mode #mheSummaryCard,main.is-12h-mode #shiftRemarksCard,main.is-12h-mode #submissionPanel,main.is-12h-mode #finalSummaryWrap{display:none!important}
 .vr-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
 .vr-tabs{display:inline-flex;gap:3px;padding:3px;border-radius:10px;background:#e6eef8;border:1px solid #cbd5e1}
 .vr-tab{border:0;border-radius:7px;padding:6px 10px;min-height:30px!important;font:800 11.5px/1.1 inherit;background:transparent;color:#42536b;cursor:pointer;box-shadow:none!important;white-space:nowrap}
@@ -1154,7 +1155,7 @@ table.vr-tbl tfoot tr.vr-avg-row td{background:#FFF8DB;color:#92400e;font-weight
 <p class="note" id="clPlanMsg" aria-live="polite" style="margin:6px 0 0;min-height:1em"></p>
 </section>
 
-<section class="card">
+<section class="card" id="mheHcCard">
 <div class="sec-head">
   <div class="sec-title-wrap"><span class="sec-step" style="background:linear-gradient(145deg,#0f6b78,#0a4f59)">3</span><h2>🚜 MHE HC (Material Handling Equipment) – Head Count</h2></div>
   <button type="button" class="chip-btn" data-save-plan-btn onclick="saveCurrentPlan()" title="Save entered Plan numbers across dates and Clear Form">💾 Save Plan</button>
@@ -1240,7 +1241,7 @@ table.vr-tbl tfoot tr.vr-avg-row td{background:#FFF8DB;color:#92400e;font-weight
 
 <section class="card">
 <div class="sec-head"><div class="sec-title-wrap"><span class="sec-step">7</span><h2>📝 WhatsApp Report Preview</h2></div></div>
-<p class="hint">Tap Send to WhatsApp, then pick the contact or group. Nothing else is added.</p>
+<p class="hint" id="waPreviewHint">Tap Send to WhatsApp, then pick the contact or group. Nothing else is added.</p>
 <textarea id="output" readonly></textarea>
 <div class="actions">
 <button class="green" id="sendBtn">📲 Send to WhatsApp</button>
@@ -2735,7 +2736,7 @@ function makeReport(){
   if(vLines.length)mheBlocks.push(`*${mheGroupLabel(gi)}* -`,...vLines,"");
  });
  const rawMheTotPlan=isOnly12hShift?(mheBlocks.length?val("mhePlanTotal"):""):val("mhePlanTotal");
- if(mheBlocks.length||rawMheTotPlan!==""){
+ if(clViewMode!=="12h"&&(mheBlocks.length||rawMheTotPlan!=="")){
   L.push("","*🚜 MHE HC*",...mheBlocks);
   if(hasMhePlan||rawMheTotPlan!==""){
    const mhePlanOut=rawMheTotPlan!==""?num(rawMheTotPlan):mheEnteredPlan;
@@ -2980,6 +2981,21 @@ function refreshClModeUi(){
  if(h12Btn){h12Btn.classList.toggle("on",is12);h12Btn.setAttribute("aria-selected",String(is12));}
  if(all6Bar)all6Bar.hidden=is12;
  if(h12Bar)h12Bar.hidden=!is12;
+ const mainEl=document.querySelector("main");
+ if(mainEl)mainEl.classList.toggle("is-12h-mode",is12);
+ ["mheHcCard","mheSummaryCard","shiftRemarksCard","submissionPanel"].forEach(id=>{const el=$(id);if(el)el.hidden=is12;});
+ const fsWrap=$("finalSummaryWrap");
+ if(fsWrap){
+  if(is12)fsWrap.hidden=true;
+  else if(typeof renderFinalSummary==="function"&&typeof readSubmissions==="function")renderFinalSummary(parseDisplayDate($("combinedDate")?.value)||parseDisplayDate(val("reportDate")),readSubmissions());
+  else fsWrap.hidden=false;
+ }
+ const waHint=$("waPreviewHint");
+ if(waHint){
+  waHint.textContent=is12
+   ?"12 Hrs (7–7) active — WhatsApp Preview & Send include only 12-hour data (SA, ASC, UHS). Switch to All 6 Vendors to include 8h CL & MHE."
+   :"Tap Send to WhatsApp, then pick the contact or group. Nothing else is added.";
+ }
  if(!is12){
   CL_6_PLAN_IDS.forEach(id=>{const el=$(id);if(el)el.disabled=false;});
   return;
