@@ -302,14 +302,16 @@ input,select,textarea,button{font-family:inherit}
 /* Shift remarks & Liquid-Glass WALL-E Hub (Shortage Bot + Built-In Calculator) */
 :root{--calc-glass:.50;--calc-key-glass:.58}
 .remark-box{width:100%;min-height:58px;resize:vertical;border:1px solid var(--line);border-radius:12px;padding:12px 12px;background:#fff;color:var(--text);font:inherit;font-size:13px;line-height:1.45;box-sizing:border-box}
-.walle-fab{position:fixed;right:16px;bottom:18px;z-index:1202;width:56px;height:56px;min-height:56px;padding:0;margin:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:linear-gradient(150deg,rgba(255,248,225,.94),rgba(254,240,199,.84));border:1.5px solid rgba(255,255,255,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 24px rgba(180,83,9,.26),0 3px 0 #b45309,inset 0 1.5px 0 #fff;transition:transform .12s ease,box-shadow .12s ease}
-.walle-fab:active{transform:translateY(2px);box-shadow:0 4px 12px rgba(180,83,9,.22),0 1px 0 #b45309}
+.walle-fab{position:fixed;right:16px;bottom:18px;z-index:1202;width:56px;height:56px;min-height:56px;padding:0;margin:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:linear-gradient(150deg,rgba(255,248,225,.94),rgba(254,240,199,.84));border:1.5px solid rgba(255,255,255,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 24px rgba(180,83,9,.26),0 3px 0 #b45309,inset 0 1.5px 0 #fff;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(14px) scale(.86);transition:opacity .22s ease,transform .22s ease,visibility .22s,box-shadow .12s ease}
+.walle-fab.is-awake{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+.walle-fab.is-awake:active{transform:translateY(2px);box-shadow:0 4px 12px rgba(180,83,9,.22),0 1px 0 #b45309}
 .walle-fab.has-short{animation:wallePulse 2.2s ease-in-out infinite}
 @keyframes wallePulse{0%,100%{box-shadow:0 10px 24px rgba(220,38,38,.26),0 3px 0 #b45309,0 0 0 0 rgba(239,68,68,.40)}50%{box-shadow:0 10px 26px rgba(220,38,38,.36),0 3px 0 #b45309,0 0 0 7px rgba(239,68,68,0)}}
 .walle-fab svg{width:38px;height:38px;display:block}
 .walle-badge{position:absolute;top:-4px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#dc2626;color:#fff;font:900 11px/18px inherit;text-align:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(220,38,38,.4)}
 .walle-badge.ok{background:#16a34a}
-.walle-ping{position:fixed;right:78px;bottom:24px;z-index:1198;max-width:min(230px,calc(100vw - 96px));padding:7px 11px;border-radius:14px 14px 4px 14px;cursor:pointer;background:rgba(255,255,255,.90);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1.5px solid rgba(251,191,36,.82);box-shadow:0 10px 24px rgba(19,41,75,.16);font-size:11px;font-weight:800;color:#1e293b;line-height:1.3;transition:opacity .16s ease,transform .16s ease}
+.walle-ping{position:fixed;right:78px;bottom:24px;z-index:1198;max-width:min(230px,calc(100vw - 96px));padding:7px 11px;border-radius:14px 14px 4px 14px;cursor:pointer;background:rgba(255,255,255,.90);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1.5px solid rgba(251,191,36,.82);box-shadow:0 10px 24px rgba(19,41,75,.16);font-size:11px;font-weight:800;color:#1e293b;line-height:1.3;transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.walle-ping:not(.is-awake){opacity:0;visibility:hidden;pointer-events:none;transform:translateY(8px)}
 .walle-ping b{color:#b91c1c}
 .walle-ping.is-ok{border-color:rgba(16,185,129,.65)}
 .walle-ping.is-ok b{color:#0f766e}
@@ -1159,6 +1161,98 @@ button.secondary{background:var(--nm-surface)!important;color:#1e293b!important;
   #mheGroups .group{padding:10px!important;border-radius:18px!important}
 }
 .mhe-add-vendor-btn{border-radius:999px!important;background:var(--nm-surface)!important;border:1.5px dashed #93c5fd!important;color:#2541f5!important;box-shadow:var(--nm-shadow-tile)!important}
+/* ---------- v5.1: Light/Dark Theme Switch + Matching Dark Neumorphic Mode ---------- */
+.wish-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.theme-switch{display:inline-flex;align-items:center;gap:3px;padding:3px;border-radius:999px;background:#e5edf7;border:1px solid #d5e0ef;box-shadow:inset 2px 2px 5px rgba(177,194,216,.36),inset -2px -2px 5px rgba(255,255,255,.92);cursor:pointer;min-height:0!important;line-height:1}
+.theme-switch .ts-opt{display:inline-flex;align-items:center;gap:4px;padding:6px 11px;border-radius:999px;font-size:11.5px;font-weight:800;color:#475569;transition:background .18s ease,color .18s ease,box-shadow .18s ease;white-space:nowrap}
+.theme-switch .ts-opt.on{background:var(--nm-cobalt);color:#ffffff;box-shadow:0 4px 10px rgba(37,99,235,.32)}
+html[data-theme="dark"]{
+  --bg:#0d1320;--card:#172032;--ink:#f1f5f9;--muted:#94a3b8;--line:#28354d;--input:#101827;--blue:#3b82f6;--blue-soft:#172554;
+  --nm-canvas:linear-gradient(155deg,#0d1320 0%,#131c2e 52%,#0b111c 100%);
+  --nm-surface:linear-gradient(145deg,#1b2538 0%,#141c2c 100%);
+  --nm-surface-soft:linear-gradient(145deg,#1f2b40 0%,#172031 100%);
+  --nm-recessed:#0f1623;
+  --nm-ink:#f1f5f9;
+  --nm-muted:#94a3b8;
+  --nm-border:rgba(255,255,255,0.08);
+  --nm-line:#28354d;
+  --nm-shadow-card:-5px -5px 14px rgba(36,51,78,0.28),8px 10px 26px rgba(3,7,15,0.68),inset 0 1px 0 rgba(255,255,255,0.07);
+  --nm-shadow-tile:-3px -3px 9px rgba(38,53,82,0.24),5px 6px 15px rgba(3,7,15,0.56),inset 0 1px 0 rgba(255,255,255,0.06);
+  --nm-shadow-inset:inset 2px 2px 6px rgba(3,7,15,0.72),inset -1px -1px 4px rgba(56,75,110,0.20);
+  color-scheme:dark;
+}
+html[data-theme="dark"] .theme-switch{background:#0f1624!important;border-color:#26344d!important;box-shadow:var(--nm-shadow-inset)!important}
+html[data-theme="dark"] .theme-switch .ts-opt:not(.on){color:#94a3b8}
+html[data-theme="dark"] header h1,html[data-theme="dark"] .wish-hi,html[data-theme="dark"] .sec-head h2,html[data-theme="dark"] .group-title,html[data-theme="dark"] .mvt-lbl,html[data-theme="dark"] .vr-vname,html[data-theme="dark"] .final-summary-title,html[data-theme="dark"] .final-kpi-val,html[data-theme="dark"] .ov-title,html[data-theme="dark"] .ov-row-name,html[data-theme="dark"] .cbf b,html[data-theme="dark"] .ch-title,html[data-theme="dark"] .activity-title,html[data-theme="dark"] label,html[data-theme="dark"] .contractor label,html[data-theme="dark"] .nm,html[data-theme="dark"] .an,html[data-theme="dark"] .cbh,html[data-theme="dark"] .w-vendor,html[data-theme="dark"] .w-c-name,html[data-theme="dark"] .walle-title,html[data-theme="dark"] .calc-expr{color:#f1f5f9!important}
+html[data-theme="dark"] .sub,html[data-theme="dark"] .hint,html[data-theme="dark"] .note,html[data-theme="dark"] .contractor-fullname,html[data-theme="dark"] .contractor-hours,html[data-theme="dark"] .mst-plan,html[data-theme="dark"] .mst-sub,html[data-theme="dark"] .ov-num,html[data-theme="dark"] .ov-row-val,html[data-theme="dark"] .final-summary-date,html[data-theme="dark"] .final-summary-foot,html[data-theme="dark"] .final-kpi-lbl,html[data-theme="dark"] .robot-stage-top,html[data-theme="dark"] .sig-role,html[data-theme="dark"] .cbf,html[data-theme="dark"] .legend,html[data-theme="dark"] .w-counts,html[data-theme="dark"] .w-c-num,html[data-theme="dark"] .walle-sub,html[data-theme="dark"] .walle-cycle{color:#94a3b8!important}
+html[data-theme="dark"] .sec-head{border-bottom-color:rgba(148,163,184,0.16)!important}
+html[data-theme="dark"] #mheGroups .group{background:linear-gradient(155deg,#192335 0%,#141d2d 100%)!important;border-color:rgba(255,255,255,0.08)!important}
+html[data-theme="dark"] #mheGroups .group.is-editable-vendor{background:linear-gradient(155deg,#1b2842 0%,#141e33 100%)!important;border-color:rgba(59,130,246,0.34)!important}
+html[data-theme="dark"] #mheGroups .group.is-mhe-locked,html[data-theme="dark"] #mheHcCard.is-mhe-locked{border-color:rgba(16,185,129,0.35)!important}
+html[data-theme="dark"] #mheGroups .vgrid .vehicle{background:linear-gradient(155deg,#202c42 0%,#182235 100%)!important;box-shadow:var(--nm-shadow-tile)!important}
+html[data-theme="dark"] .nm .ic{background:rgba(255,255,255,0.12);border-radius:8px;padding:2px 4px}
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),html[data-theme="dark"] select,html[data-theme="dark"] textarea,html[data-theme="dark"] .ordinal-date-control input[type="text"],html[data-theme="dark"] .remark-box,html[data-theme="dark"] #output{background:#0f1623!important;border-color:#2b3a55!important;color:#f1f5f9!important;box-shadow:var(--nm-shadow-inset)!important}
+html[data-theme="dark"] input::placeholder,html[data-theme="dark"] textarea::placeholder{color:#64748b!important;opacity:1}
+html[data-theme="dark"] input:focus,html[data-theme="dark"] select:focus,html[data-theme="dark"] textarea:focus{background:#141e30!important;border-color:#3b82f6!important;box-shadow:0 0 0 3px rgba(59,130,246,0.28)!important}
+html[data-theme="dark"] .ordinal-date-control .date-icon{color:#94a3b8!important}
+html[data-theme="dark"] #contractors .pp.lbl span:first-child,html[data-theme="dark"] #mheGroups .pp.lbl span:first-child{background:rgba(16,185,129,0.16)!important;color:#34d399!important;border-color:rgba(16,185,129,0.32)!important}
+html[data-theme="dark"] #contractors .pp.lbl span:last-child,html[data-theme="dark"] #mheGroups .pp.lbl span:last-child{background:rgba(59,130,246,0.18)!important;color:#60a5fa!important;border-color:rgba(59,130,246,0.34)!important}
+html[data-theme="dark"] #contractors .pp:not(.lbl) > input:first-child,html[data-theme="dark"] #mheGroups .pp:not(.lbl) > input[id$="_p"]{background:#0f1a22!important;border-color:rgba(16,185,129,0.44)!important;color:#6ee7b7!important}
+html[data-theme="dark"] #contractors input[id^="cp"],html[data-theme="dark"] #mheGroups .pp:not(.lbl) > input[id$="_l"]{background:#10192b!important;border-color:rgba(59,130,246,0.44)!important;color:#93c5fd!important}
+html[data-theme="dark"] #contractors .pp:not(.lbl) > input.is-short,html[data-theme="dark"] #mheGroups .pp:not(.lbl) > input.is-short{background:rgba(225,29,72,0.22)!important;border-color:#fb7185!important;color:#fecdd3!important}
+html[data-theme="dark"] #mheGroups input:disabled,html[data-theme="dark"] #mheGroups select:disabled,html[data-theme="dark"] #contractors input[id^="cp"]:disabled,html[data-theme="dark"] #contractorPlanTotal:disabled{background:#151e2f!important;border-color:#2c3b57!important;color:#cbd5e1!important;-webkit-text-fill-color:#cbd5e1!important}
+html[data-theme="dark"] #mheGroups .act.act-po,html[data-theme="dark"] .w-item,html[data-theme="dark"] .w-c-row,html[data-theme="dark"] .walle-tabs{background:#111927!important;border-color:#2b3a55!important}
+html[data-theme="dark"] #mheGroups .mhe-vendor-total{background:linear-gradient(145deg,#1d283d,#151e2f)!important;border-color:rgba(255,255,255,0.07)!important}
+html[data-theme="dark"] .mvt-pill.pres{background:rgba(16,185,129,0.16)!important;color:#34d399!important;border-color:rgba(16,185,129,0.34)!important}
+html[data-theme="dark"] .mvt-pill.plan{background:rgba(59,130,246,0.18)!important;color:#60a5fa!important;border-color:rgba(59,130,246,0.34)!important}
+html[data-theme="dark"] .mhe-sum-tile,html[data-theme="dark"] .final-kpi-box{background:linear-gradient(145deg,#1f2b40,#161f31)!important;border-color:rgba(255,255,255,0.07)!important}
+html[data-theme="dark"] .mst-big{color:#60a5fa!important}
+html[data-theme="dark"] .cl-mode-tabs,html[data-theme="dark"] .vr-tabs{background:#0f1624!important;border-color:#28354d!important}
+html[data-theme="dark"] .cl-mode-tab:not(.on),html[data-theme="dark"] .vr-tab:not(.on),html[data-theme="dark"] .walle-drawer .walle-tab:not(.on){color:#94a3b8!important}
+html[data-theme="dark"] .vr-tab.on{background:var(--nm-cobalt)!important;color:#fff!important}
+html[data-theme="dark"] .cl-lock-status.is-locked{background:rgba(16,185,129,0.16)!important;color:#34d399!important;border-color:rgba(16,185,129,0.35)!important}
+html[data-theme="dark"] .cl-lock-status.is-editing{background:rgba(59,130,246,0.18)!important;color:#60a5fa!important;border-color:rgba(59,130,246,0.36)!important}
+html[data-theme="dark"] .cl-clear-btn{background:rgba(245,158,11,0.16)!important;color:#fbbf24!important;border-color:rgba(245,158,11,0.35)!important}
+html[data-theme="dark"] .mhe-del-btn{background:rgba(225,29,72,0.18)!important;color:#fda4af!important;border-color:rgba(244,63,94,0.35)!important}
+html[data-theme="dark"] button.secondary,html[data-theme="dark"] .vr-act-btn:not(.green),html[data-theme="dark"] .vr-pick-chip,html[data-theme="dark"] .phone-directory-launch{background:linear-gradient(145deg,#212d42,#182132)!important;color:#e2e8f0!important;border-color:rgba(255,255,255,0.08)!important}
+html[data-theme="dark"] .vr-pick-chip input,html[data-theme="dark"] .vr-pick-chip select{color:#60a5fa!important}
+html[data-theme="dark"] .phone-directory-launch svg{stroke:#60a5fa!important}
+html[data-theme="dark"] .chip-btn,html[data-theme="dark"] .mhe-add-vendor-btn{color:#60a5fa!important}
+html[data-theme="dark"] .mhe-add-vendor-btn{border-color:rgba(96,165,250,0.4)!important}
+html[data-theme="dark"] .call-icon{background:linear-gradient(145deg,#212d42,#182132)!important;border-color:rgba(255,255,255,0.08)!important;color:#60a5fa!important}
+html[data-theme="dark"] .vr-summary-wrap,html[data-theme="dark"] .vr-vtbl-wrap{background:#111927!important;border-color:#2b3b57!important}
+html[data-theme="dark"] table.vr-tbl{color:#e2e8f0!important}
+html[data-theme="dark"] table.vr-tbl th,html[data-theme="dark"] table.vr-tbl td{border-color:#25344d!important}
+html[data-theme="dark"] table.vr-tbl thead th{background:#1b3158!important;color:#f8fafc!important}
+html[data-theme="dark"] table.vr-tbl tbody tr:nth-child(even){background:#162032!important}
+html[data-theme="dark"] table.vr-tbl tbody tr.vr-sum-row:hover{background:#1f2d47!important}
+html[data-theme="dark"] table.vr-tbl tfoot tr.vr-tot-row td{background:#133228!important;color:#6ee7b7!important;border-top-color:#10b981!important}
+html[data-theme="dark"] table.vr-tbl tfoot tr.vr-avg-row td{background:#332812!important;color:#fcd34d!important}
+html[data-theme="dark"] .vr-vpill.sum{background:rgba(16,185,129,0.18)!important;color:#34d399!important;border-color:rgba(16,185,129,0.34)!important}
+html[data-theme="dark"] .vr-vpill.avg{background:rgba(245,158,11,0.16)!important;color:#fbbf24!important;border-color:rgba(245,158,11,0.32)!important}
+html[data-theme="dark"] .final-summary-card{border-color:rgba(16,185,129,0.38)!important}
+html[data-theme="dark"] .final-summary-card.is-pending{border-color:rgba(148,163,184,0.30)!important}
+html[data-theme="dark"] .final-sub-pill{background:#141e30!important;border-color:#283650!important;color:#cbd5e1!important}
+html[data-theme="dark"] .final-shift-chip{background:#152033!important;border-color:#2b3a55!important;color:#cbd5e1!important}
+html[data-theme="dark"] .final-shift-chip.done{background:rgba(16,185,129,0.15)!important;border-color:rgba(16,185,129,0.35)!important;color:#6ee7b7!important}
+html[data-theme="dark"] .final-shift-chip.miss{background:rgba(245,158,11,0.14)!important;border-color:rgba(245,158,11,0.35)!important;color:#fcd34d!important}
+html[data-theme="dark"] .final-kpi-box.present{background:linear-gradient(155deg,#132b26,#142030)!important;border-color:rgba(16,185,129,0.36)!important}
+html[data-theme="dark"] .final-kpi-box.present .final-kpi-val{color:#34d399!important}
+html[data-theme="dark"] .bar,html[data-theme="dark"] .ov-track{background:#0f1623!important;border-color:#26354d!important}
+html[data-theme="dark"] .app-signature{background:var(--nm-surface)!important;border:1px solid var(--nm-border)!important;box-shadow:var(--nm-shadow-card)!important}
+html[data-theme="dark"] .sig-plate{background:linear-gradient(180deg,#202c42 0%,#162032 100%)!important;border-color:#2f405f!important;box-shadow:var(--nm-shadow-tile)!important}
+html[data-theme="dark"] .sig-name{background:linear-gradient(100deg,#e2e8f0 0%,#60a5fa 45%,#38bdf8 75%,#f8fafc 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+html[data-theme="dark"] .directory-panel,html[data-theme="dark"] .directory-edit-panel,html[data-theme="dark"] .directory-number-panel,html[data-theme="dark"] .contact-box,html[data-theme="dark"] .vis-box,html[data-theme="dark"] .walle-drawer{background:#172032!important;border-color:#2c3b57!important;color:#f1f5f9!important}
+html[data-theme="dark"] .contact-box h3,html[data-theme="dark"] .contact-name,html[data-theme="dark"] .vis-title,html[data-theme="dark"] .vis-vhead,html[data-theme="dark"] .vis-bar-name{color:#f8fafc!important}
+html[data-theme="dark"] .contact-number,html[data-theme="dark"] .contact-box .modal-hint{color:#94a3b8!important}
+html[data-theme="dark"] .calc-screen{background:#0d1320!important;border-color:#28354d!important}
+html[data-theme="dark"] .walle-drawer .ckey{background:#1f2b40!important;color:#f1f5f9!important;border-color:#2e3d5a!important;box-shadow:var(--nm-shadow-tile)!important}
+html[data-theme="dark"] .walle-ping{background:rgba(27,37,56,.96)!important;border-color:rgba(251,191,36,.65)!important;color:#f1f5f9!important}
+html[data-theme="dark"] .walle-ping b{color:#fca5a5!important}
+html[data-theme="dark"] .walle-ping.is-ok b{color:#6ee7b7!important}
+html[data-theme="dark"] .walle-say{background:rgba(120,53,15,.35)!important;color:#fde68a!important;border-color:rgba(245,158,11,.4)!important}
+html[data-theme="dark"] .walle-say.ok{background:rgba(6,95,70,.35)!important;color:#6ee7b7!important;border-color:rgba(16,185,129,.4)!important}
+html[data-theme="dark"] .p2-card,html[data-theme="dark"] .p3-card{background:var(--nm-surface)!important;color:#f1f5f9!important;border-color:var(--nm-border)!important}
 </style>
 </head>
 <body>
@@ -1170,7 +1264,13 @@ button.secondary{background:var(--nm-surface)!important;color:#1e293b!important;
     <div class="wish-hi" id="wishTitle">👋 Hy Jack!</div>
     <div class="wish-sub">Daily shift-wise manpower tracker</div>
   </div>
-  <div class="wish-clock" id="wishClock">Today</div>
+  <div class="wish-right">
+    <button type="button" id="themeToggleBtn" class="theme-switch" role="switch" aria-checked="false" aria-label="Toggle Light or Dark theme">
+      <span class="ts-opt on" id="tsLight">☀️ Light</span>
+      <span class="ts-opt" id="tsDark">🌙 Dark</span>
+    </button>
+    <div class="wish-clock" id="wishClock">Today</div>
+  </div>
 </div>
 <header class="app-header">
   <div class="app-header-copy">
@@ -1688,7 +1788,7 @@ button.secondary{background:var(--nm-surface)!important;color:#1e293b!important;
 
 <input type="hidden" id="quickRemark" value="">
 <div id="wallePing" class="walle-ping" hidden role="button" tabindex="0" title="Tap to open WALL-E Shortage Assistant"></div>
-<button type="button" id="walleToggle" class="walle-fab" aria-controls="walleDrawer" aria-expanded="false" title="Open WALL-E Assistant &amp; Calculator" aria-label="Open WALL-E Assistant and Calculator">
+<button type="button" id="walleToggle" class="walle-fab" aria-hidden="true" aria-controls="walleDrawer" aria-expanded="false" title="Open WALL-E Assistant &amp; Calculator" aria-label="Open WALL-E Assistant and Calculator">
   <span class="walle-badge ok" id="walleBadge">0</span>
   <svg viewBox="0 0 64 64" aria-hidden="true">
     <line x1="32" y1="4" x2="32" y2="10" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
@@ -3379,7 +3479,51 @@ $("refreshSubmissionsBtn").onclick=refreshSavedShift;
   const histListEl=$("calcHistList"),glassBtn=$("calcGlassToggle"),copyBtn=$("calcCopyBtn");
   if(!drawer||!toggle)return;
 
-  let activeTab="alerts",expr="",justEvaluated=false,historyList=[],glassPct=50,pingDismissed=false;
+  let activeTab="alerts",expr="",justEvaluated=false,historyList=[],glassPct=50,pingDismissed=false,walleAwake=false,wakeTimer=null,bootArmed=false;
+  const THEME_KEY="hrManpowerTheme_v1";
+  function applyAppTheme(mode,persist){
+    const dark=(mode==="dark");
+    document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+    const meta=document.querySelector('meta[name="theme-color"]');
+    if(meta)meta.setAttribute("content",dark?"#0D1320":"#E7EEF6");
+    const btn=$("themeToggleBtn"),tl=$("tsLight"),td=$("tsDark");
+    if(btn)btn.setAttribute("aria-checked",String(dark));
+    if(tl)tl.classList.toggle("on",!dark);
+    if(td)td.classList.toggle("on",dark);
+    if(persist){try{localStorage.setItem(THEME_KEY,dark?"dark":"light");}catch(_){}}
+  }
+  (()=>{
+    let savedTheme="light";
+    try{const t=localStorage.getItem(THEME_KEY);if(t==="dark"||t==="light")savedTheme=t;}catch(_){}
+    applyAppTheme(savedTheme,false);
+    const tBtn=$("themeToggleBtn");
+    if(tBtn)tBtn.addEventListener("click",()=>{
+      const curDark=document.documentElement.getAttribute("data-theme")==="dark";
+      applyAppTheme(curDark?"light":"dark",true);
+    });
+  })();
+  function setWalleAwake(awake){
+    walleAwake=!!awake;
+    toggle.classList.toggle("is-awake",walleAwake);
+    toggle.setAttribute("aria-hidden",String(!walleAwake));
+    ping.classList.toggle("is-awake",walleAwake);
+    if(!walleAwake){clearTimeout(wakeTimer);wakeTimer=null;}
+  }
+  function wakeWalleTemp(ms=6000){
+    if(!bootArmed)return;
+    setWalleAwake(true);
+    clearTimeout(wakeTimer);
+    if(!drawer.classList.contains("open")){
+      wakeTimer=setTimeout(()=>{
+        if(!drawer.classList.contains("open"))setWalleAwake(false);
+      },ms);
+    }
+  }
+  function sleepWalleNow(){
+    clearTimeout(wakeTimer);wakeTimer=null;
+    setWalleAwake(false);
+  }
+  setTimeout(()=>{bootArmed=true;},800);
 
   function loadPrefs(){
     try{
@@ -3505,8 +3649,10 @@ $("refreshSubmissionsBtn").onclick=refreshSavedShift;
       ping.innerHTML=`&#129302; Hey boss! <b>${cnt} Shortage${cnt>1?"s":""} (-${totShort})</b> · Tap to call ${vcEsc(first.vendor)}!`;
       ping.classList.remove("is-ok");
       ping.hidden=false;
+      ping.classList.toggle("is-awake",walleAwake);
     }else{
       ping.hidden=true;
+      ping.classList.remove("is-awake");
     }
 
     if(!cnt){
@@ -3563,10 +3709,12 @@ $("refreshSubmissionsBtn").onclick=refreshSavedShift;
     paneCalc.hidden=(activeTab!=="calc");
   }
   function setWalleDrawer(open){
+    if(open){setWalleAwake(true);clearTimeout(wakeTimer);}
     drawer.classList.toggle("open",!!open);
     drawer.setAttribute("aria-hidden",String(!open));
     toggle.setAttribute("aria-expanded",String(!!open));
-    if(open){pingDismissed=true;ping.hidden=true;}
+    if(open){pingDismissed=true;ping.hidden=true;ping.classList.remove("is-awake");}
+    else{sleepWalleNow();}
     renderWalle();
   }
 
@@ -3750,9 +3898,54 @@ $("refreshSubmissionsBtn").onclick=refreshSavedShift;
   window.__closeWalleDrawer=()=>setWalleDrawer(false);
   window.__refreshWalleAssistant=renderWalle;
   window.__markWalleCycleReset=markWalleReset;
-  toggle.onclick=()=>{setWalleDrawer(!drawer.classList.contains("open"));};
+  window.__activateWalleBot=(openPanel)=>openPanel?setWalleDrawer(true):wakeWalleTemp(6000);
+  toggle.onclick=()=>{if(!walleAwake)wakeWalleTemp(6000);setWalleDrawer(!drawer.classList.contains("open"));};
   ping.onclick=()=>{setWalleTab("alerts");setWalleDrawer(true);};
   $("walleCloseBtn").onclick=()=>setWalleDrawer(false);
+  // Wake WALL-E temporarily on page scroll/touch, or open panel directly on back-and-forth scratch gesture
+  (()=>{
+    let drag=null;
+    const isInteractive=el=>!!(el&&el.closest&&el.closest("input,select,textarea,button,a,label,#walleDrawer,#walleToggle,#wallePing"));
+    window.addEventListener("scroll",()=>wakeWalleTemp(6000),{passive:true});
+    document.addEventListener("touchstart",e=>{
+      if(!bootArmed||isInteractive(e.target))return;
+      wakeWalleTemp(6000);
+      const t=e.touches&&e.touches[0];
+      if(t)drag={x:t.clientX,lastX:t.clientX,dir:0,turns:0,dist:0,ts:Date.now()};
+    },{passive:true});
+    document.addEventListener("touchmove",e=>{
+      if(!bootArmed)return;
+      if(!isInteractive(e.target))wakeWalleTemp(6000);
+      if(!drag)return;
+      if(Date.now()-drag.ts>950){drag=null;return;}
+      const t=e.touches&&e.touches[0];if(!t)return;
+      const dx=t.clientX-drag.lastX;
+      if(Math.abs(dx)>=14){
+        const nd=dx>0?1:-1;
+        if(drag.dir&&nd!==drag.dir)drag.turns++;
+        drag.dir=nd;drag.dist+=Math.abs(dx);drag.lastX=t.clientX;
+        if(drag.turns>=2&&drag.dist>=70){drag=null;setWalleDrawer(true);}
+      }
+    },{passive:true});
+    document.addEventListener("touchend",()=>{drag=null;},{passive:true});
+    let md=null;
+    document.addEventListener("pointerdown",e=>{
+      if(e.pointerType==="touch"||!bootArmed||isInteractive(e.target))return;
+      md={x:e.clientX,lastX:e.clientX,dir:0,turns:0,dist:0,ts:Date.now()};
+    },{passive:true});
+    document.addEventListener("pointermove",e=>{
+      if(e.pointerType==="touch"||!bootArmed||!md||e.buttons!==1)return;
+      if(Date.now()-md.ts>950){md=null;return;}
+      const dx=e.clientX-md.lastX;
+      if(Math.abs(dx)>=16){
+        const nd=dx>0?1:-1;
+        if(md.dir&&nd!==md.dir)md.turns++;
+        md.dir=nd;md.dist+=Math.abs(dx);md.lastX=e.clientX;
+        if(md.turns>=2&&md.dist>=75){md=null;setWalleDrawer(true);}
+      }
+    },{passive:true});
+    document.addEventListener("pointerup",()=>{md=null;},{passive:true});
+  })();
   tabAlerts.onclick=()=>setWalleTab("alerts");
   tabCalc.onclick=()=>setWalleTab("calc");
   $("walleResetBtn").onclick=()=>{
@@ -5863,19 +6056,81 @@ function previousShiftKey(date,shift){
 function copyPlanFromPrevious(){
  const fb=$("planCopyFeedback"),date=parseDisplayDate(val("reportDate")),shift=val("shift");
  if(!date){fb.textContent="Select a valid Report Date first.";return;}
- const pk=previousShiftKey(date,shift),[pd,ps]=pk.split("|"),rec=readSubmissions()[pk];
- if(!rec||!rec.fields){fb.textContent=`No saved ${ps} found for ${displayDate(pd)}. Submit that shift first (only the latest 3 dates are kept).`;return;}
- const ids=Object.keys(rec.fields).filter(id=>{
+ const isEditableTargetPlanId=id=>{
   if(!/^(cp\d+|m\d+_\d+(?:_a\d+)?_l|contractorPlanTotal|mhePlanTotal)$/.test(id)||!$(id))return false;
-  if(clViewMode==="12h"&&isCl6PlanId(id)&&(!isCl12hPlanId(id)||cl12hIsLocked))return false;
+  if(clViewMode==="12h"){
+   return isCl12hPlanId(id)&&!cl12hIsLocked;
+  }
   const m=id.match(/^m(\d+)_\d+_l$/);
   return !(m&&isMheCardLocked(Number(m[1])));
- });
- if(!ids.some(id=>String(rec.fields[id]).trim()!=="")){fb.textContent=`${ps} on ${displayDate(pd)} has no Plan values to copy.`;return;}
- if(ids.some(id=>$(id).value!==""&&$(id).value!==rec.fields[id])&&!confirm(`Replace the Plan values currently entered with the ${ps} Plan values from ${displayDate(pd)}?`))return;
- ids.forEach(id=>{$(id).value=rec.fields[id]});
- refresh();draftQueue();
- fb.textContent=`Plan copied from ${ps} (${displayDate(pd)}). Now enter the Present counts.`;
+ };
+ const extractCopyIds=fields=>{
+  if(!fields||typeof fields!=="object")return {ids:[],nonEmpty:0};
+  const ids=Object.keys(fields).filter(isEditableTargetPlanId);
+  const nonEmpty=ids.filter(id=>String(fields[id]||"").trim()!=="").length;
+  return {ids,nonEmpty};
+ };
+
+ const subs=readSubmissions();
+ const pk=previousShiftKey(date,shift),[pd,ps]=pk.split("|");
+ const candidates=[];
+ if(subs[pk]&&subs[pk].fields){
+  candidates.push({label:`${ps} (${displayDate(pd)})`,fields:subs[pk].fields});
+ }
+ const shiftRank=s=>s==="Shift C"?3:s==="Shift B"?2:1;
+ const curScore=(date||"")+"|"+shiftRank(shift);
+ Object.keys(subs).map(k=>{
+  const rec=subs[k],rd=(rec&&rec.date)||k.split("|")[0],rs=(rec&&rec.shift)||k.split("|")[1];
+  return {k,rec,rd,rs,score:`${rd}|${shiftRank(rs)}`};
+ }).filter(x=>x.rec&&x.rec.fields&&x.k!==pk&&x.score<curScore)
+  .sort((a,b)=>b.score.localeCompare(a.score))
+  .forEach(x=>candidates.push({label:`${x.rs} (${displayDate(x.rd)})`,fields:x.rec.fields}));
+
+ try{
+  const savedReps=JSON.parse(localStorage.getItem("hrManpowerReports")||"[]");
+  if(Array.isArray(savedReps)){
+   savedReps.forEach(r=>{
+    if(!r||!r.fields)return;
+    if(r.date===date&&r.shift===shift)return;
+    const lbl=r.shift&&r.date?`${r.shift} Saved Report (${displayDate(r.date)})`:"Saved Report";
+    candidates.push({label:lbl,fields:r.fields});
+   });
+  }
+ }catch(_){}
+
+ if(clViewMode==="12h"){
+  const sp12=saved12hPlanRead();
+  if(sp12&&sp12.fields)candidates.push({label:"Saved 12-Hr Plan",fields:sp12.fields});
+ }else{
+  const sp=savedPlanRead();
+  if(sp&&sp.fields)candidates.push({label:"Saved Master Plan",fields:sp.fields});
+ }
+
+ let chosen=null;
+ for(const c of candidates){
+  const check=extractCopyIds(c.fields);
+  if(check.nonEmpty>0){chosen={...c,...check};break;}
+ }
+ if(!chosen){
+  fb.textContent=(clViewMode==="12h"&&cl12hIsLocked)
+   ?"12-Hr Plan is currently locked — tap Edit 12h Plan first if you want to copy into it."
+   :`No previous saved Plan found before ${shift} (${displayDate(date)}). Submit a shift or save a Plan first.`;
+  return;
+ }
+
+ const willOverwrite=chosen.ids.some(id=>$(id).value!==""&&$(id).value!==String(chosen.fields[id]??""));
+ const msg=`Copy ${chosen.nonEmpty} Plan value${chosen.nonEmpty===1?"":"s"} from ${chosen.label}?`
+  +(willOverwrite?"\n\nExisting editable Plan values will be updated.":"");
+ if(!confirm(msg)){
+  fb.textContent="Copy Plan cancelled.";
+  return;
+ }
+
+ chosen.ids.forEach(id=>{$(id).value=chosen.fields[id]??"";});
+ if(clViewMode==="all6")clModeCache.all6=snapshotClInputs(CL_6_PLAN_IDS);
+ refresh();
+ if(typeof draftSave==="function")draftSave(true);
+ fb.textContent=`✓ Copied ${chosen.nonEmpty} Plan value${chosen.nonEmpty===1?"":"s"} from ${chosen.label}. Now enter Present counts.`;
 }
 const BACKUP_KEYS={submissions:"hrManpowerShiftSubmissions_v1",directory:"hrManpowerPhoneDirectory_v1",recent:"hrManpowerPhoneDirectoryRecent_v1",vendorContacts:VENDOR_CONTACTS_KEY,savedPlan:SAVED_PLAN_KEY,saved12hPlan:SAVED_12H_PLAN_KEY,ascMheSaved:ASC_MHE_LOCK_KEY,customMheList:CUSTOM_MHE_LIST_KEY,mheMeta:MHE_META_KEY,dailyLedger:DAILY_LEDGER_KEY};
 function backupExport(){
