@@ -2688,10 +2688,12 @@ function makeReport(){
   clEntered.push({i,n,v,pl});
  });
  const isOnly12hShift=(shiftName==="Shift C"&&has12hCl&&!has8hCl);
+ const clNameW=Math.max(8,...clEntered.map(x=>x.n.length+1));
+ const clValW=Math.max(1,...clEntered.map(x=>String(x.v).length));
  const rows=clEntered.map(({n,v,pl})=>{
-  const rowPlan=pl===""?num(v):num(pl);
-  clEnteredPlan+=rowPlan;
-  return `${n.padEnd(8)}: ${v} / ${rowPlan} Plan`;
+  clEnteredPlan+=(pl===""?num(v):num(pl));
+  const vStr=String(v);
+  return pl!==""?`${n.padEnd(clNameW)}: ${vStr.padEnd(clValW)} / ${num(pl)} Plan`:`${n.padEnd(clNameW)}: ${vStr}`;
  });
  const shiftCode=shiftName.replace(/^Shift\s+/i,"");
  const shiftLabel=isOnly12hShift?`${shiftCode}-shift-HC status Report (7:00 pm to 7:00 am)`:`${shiftCode}-shift-HC status Report`;
@@ -2701,19 +2703,19 @@ function makeReport(){
   L.push("","*👷 CONTRACTOR HC*");
   if(rows.length)L.push("```",...rows,"```");
   const clPlanOut=rawClTotPlan!==""?num(rawClTotPlan):clEnteredPlan;
-  L.push(`*TOTAL PLAN : ${clPlanOut}*`);
+  L.push(`*TOTAL PLAN    : ${clPlanOut}*`);
   L.push(`*TOTAL PRESENT : ${totalContractors()}*`);
  }
- let mheEnteredPlan=0,hasMhePlan=false;
- const mheBlocks=[];
+ let mheEnteredPlan=0;
+ const mheEntries=[];
  MHE_DISPLAY_ORDER.forEach(gi=>{
-  const g=groups[gi], vLines=[];
+  const g=groups[gi], vItems=[];
   g.vehicles.forEach((v,vi)=>{
    const b=`m${gi}_${vi}`, p=val(b+"_p"), pl=val(b+"_l");
    const aLines=[];
    v.activities.forEach((a,ai)=>{
     const ap=val(`${b}_a${ai}_p`), al=val(`${b}_a${ai}_l`);
-    if(ap!=="")aLines.push(`    ${actLabel(b,ai,a)} : ${ap}${al!==""?" / "+al+" Plan":""}`);
+    if(ap!=="")aLines.push(`    ${actLabel(b,ai,a)} : ${ap}${al!==""?" / "+num(al)+" Plan":""}`);
    });
    if(b==="m1_0"){
     document.querySelectorAll("#srsExtraPhases .act").forEach(row=>{
@@ -2722,26 +2724,34 @@ function makeReport(){
     });
    }
    if(p!==""||aLines.length){
-    if(p!==""){
-     if(pl!=="")hasMhePlan=true;
-     const effMPl=pl===""?num(p):num(pl);
-     mheEnteredPlan+=effMPl;
-     vLines.push(`  ${vehicleLabel(gi,vi)} : ${p}${pl!==""?" / "+num(pl)+" Plan":""}`);
-    }else{
-     vLines.push(`  ${vehicleLabel(gi,vi)} :`);
-    }
-    vLines.push(...aLines);
+    if(p!=="") mheEnteredPlan+=(pl===""?num(p):num(pl));
+    vItems.push({label:vehicleLabel(gi,vi),p,pl,aLines});
    }
   });
-  if(vLines.length)mheBlocks.push(`*${mheGroupLabel(gi)}* -`,...vLines,"");
+  if(vItems.length)mheEntries.push({vendor:mheGroupLabel(gi),vItems});
+ });
+ const allVehItems=mheEntries.flatMap(e=>e.vItems);
+ const mheNameW=Math.max(9,...allVehItems.map(x=>x.label.length));
+ const mheValW=Math.max(1,...allVehItems.filter(x=>x.p!=="").map(x=>String(x.p).length));
+ const mheBlocks=[];
+ mheEntries.forEach(({vendor,vItems})=>{
+  const vLines=[];
+  vItems.forEach(({label,p,pl,aLines})=>{
+   if(p!==""){
+    const pStr=String(p);
+    vLines.push(pl!==""?`  ${label.padEnd(mheNameW)} : ${pStr.padEnd(mheValW)} / ${num(pl)} Plan`:`  ${label.padEnd(mheNameW)} : ${pStr}`);
+   }else{
+    vLines.push(`  ${label.padEnd(mheNameW)} :`);
+   }
+   vLines.push(...aLines);
+  });
+  mheBlocks.push(`*${vendor}* -`,"```",...vLines,"```","");
  });
  const rawMheTotPlan=isOnly12hShift?(mheBlocks.length?val("mhePlanTotal"):""):val("mhePlanTotal");
  if(clViewMode!=="12h"&&(mheBlocks.length||rawMheTotPlan!=="")){
   L.push("","*🚜 MHE HC*",...mheBlocks);
-  if(hasMhePlan||rawMheTotPlan!==""){
-   const mhePlanOut=rawMheTotPlan!==""?num(rawMheTotPlan):mheEnteredPlan;
-   L.push(`*MHE Plan : ${mhePlanOut}*`);
-  }
+  const mhePlanOut=rawMheTotPlan!==""?num(rawMheTotPlan):mheEnteredPlan;
+  L.push(`*MHE Plan   : ${mhePlanOut}*`);
   L.push(`*MHE Actual : ${allVehicleActual()}*`);
  }
  L.push("","— Posted by Jack");
